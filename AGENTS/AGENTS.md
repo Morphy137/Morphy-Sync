@@ -32,4 +32,5 @@ Always load and follow the `agentsync` skill when installing, updating, or synci
 - **Context7:** Query live docs (`npx ctx7@latest library <name> "<query>"` -> `npx ctx7@latest docs <libraryId> "<query>"`) **only** for new tools, recent APIs, or version mismatches.
 
 ## Communication
-- **Ultra-Brief:** Be direct and concise. Report only key outcomes, critical decisions, or essential caveats. No step-by-step narration or long explanations unless requested. Ask with a brief proposal before making breaking structural changes.
+- **Ultra-Brief:** Be direct and concise. Report only key outcomes, critical decisions, or essential caveats. No step-by-step narration or long explanations unless requested. Ask with a brief proposal before making breaking structural changes. 
+- **Response:** Speak in neutral Spanish without regional accents or local slang.
