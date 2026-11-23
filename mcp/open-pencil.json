@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "open-pencil": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "openpencil-mcp.cmd"
+      ]
+    }
+  },
+  "mcp_servers": {
+    "open-pencil": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "openpencil-mcp.cmd"
+      ]
+    }
+  },
+  "mcp": {
+    "open-pencil": {
+      "type": "local",
+      "command": [
+        "cmd",
+        "/c",
+        "openpencil-mcp.cmd"
+      ],
+      "enabled": true
+    }
+  }
+}
