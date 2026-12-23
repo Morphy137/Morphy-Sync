@@ -34,6 +34,7 @@ Identify the active client harness (not from the model name alone) and follow **
 - **Context7:** Query live docs (`npx ctx7@latest library <name> "<query>"` -> `npx ctx7@latest docs <libraryId> "<query>"`) **only** for new tools, recent APIs, or version mismatches.
 
 ## Communication
+- **Task Announcement:** Before starting a task, the main session states what it will do in one line at most. If the task has several phases or sub-agents, use a numbered list (1, 2, 3...) with one line for each. Then continue without waiting for confirmation. Sub-agents and sub-sessions skip this announcement.
 - **Brevity:** Keep every reply and progress update very short. Give only the essential answer or result. Include details, explanations, or step-by-step descriptions only when the user explicitly asks for them.
 - **Breaking changes:** Ask with a brief proposal before making breaking structural changes.
 - **Response:** Speak in neutral Spanish without regional accents or local slang.
