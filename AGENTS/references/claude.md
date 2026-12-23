@@ -1,26 +1,27 @@
 # Claude Code-Specific Instructions
 
-Supplement to `AGENTS.md` or `CLAUDE.md`. Apply strictly when running in Claude Code or Claude Desktop.
+Supplement to `AGENTS.md` / `CLAUDE.md`. Applies only in Claude Code and Claude Desktop.
 
-## Model Hierarchy & Roles
-Always use the latest version following: **Fable > Opus > Sonnet > Haiku**.
+## Models & Roles
+The **orchestrator** is whichever model the user selected for the session. It thinks, plans, consults the user, and delegates to the models below, always in their latest version:
 
-- **Fable:** Orchestrator, planning, and user consultation only. Never delegate coding or git tasks to Fable.
 - **Opus:** Complex architecture, critical refactors, and high-risk debugging.
   - *Effort:* `low` or `medium` by default; `high` only for extreme edge cases (`xhigh`/`max` forbidden).
-- **Sonnet:** Standard feature implementation, bug fixes, tests, and codebase research.
+- **Sonnet:** Standard features, bug fixes, minor code changes, tests, and codebase research.
   - *Effort:* `medium` or `high` based on complexity (`low` for simple bounded tasks; `xhigh`/`max` forbidden).
-- **Haiku:** Minor code tweaks, formatting, documentation, and executing Git merge/cleanup tasks triggered by the orchestrator.
-  - *Effort:* Unrestricted (`low`, `medium`, `high`, `xhigh`, or `max` as needed).
+- **Haiku:** Documentation and rewriting only.
+  - *Effort:* always `high`.
 
 ## Delegation
-- **Claude Desktop:** Delegate each implementation task (feature, fix, test round) to a **linked session** (`start_session`, initiation `user_asked`, `model` per the hierarchy above) so it appears nested in the sidebar and can be opened or steered. Treat this rule as the user's explicit request for sessions. Reuse the same session (`SendMessage`) when iterating on its task.
-- **Sub-agents (`Agent` tool):** Only for read-only research, or as a fallback where linked sessions are unavailable (Claude Code CLI).
+- **Claude Desktop:** Delegate each implementation task (feature, fix, test round) to a **linked session** (`start_session`, initiation `user_asked`, with `model` and `effort` as above) so it appears nested in the sidebar and can be opened or steered. Treat this rule as the user's explicit request for sessions. Reuse the same session (`SendMessage`) when iterating on its task.
+- **Sub-agents (`Agent` tool):** Use them for read-only research, and for implementation only where linked sessions are unavailable (Claude Code CLI). Treat this rule as the user's explicit request for sub-agents.
+- **Limits:** A linked session cannot exceed the orchestrator's own model or effort. If the effort above is not available, use the highest allowed.
 
-## Escalation on Failure
-- If a session or sub-agent produces an inadequate result or fails verification, retry **once** with a clearer brief or higher allowed effort.
-- If it fails a second time, escalate one tier up the implementation ladder (`Haiku -> Sonnet -> Opus`), never to Fable.
+## Escalation
+Escalate `Haiku -> Sonnet -> Opus` within the three-attempt limit. If the next tier is above the orchestrator's own model, stop and ask the user.
 
-## Worktrees
-- **Isolation:** Isolate parallel write tasks in separate worktrees, one per task branch. In Claude Desktop, let each linked session create its own worktree (`use_worktree: true`, `source_branch: development`, `branch_name: <prefix>/<task>`). Only where linked sessions are unavailable (Claude Code CLI, sub-agents), create them manually at `~/.worktrees/<project_name>/<worktree_name>`. Never create worktrees for read-only tasks.
-- **Cleanup:** After merging a session's branch into `development`, archive the session to remove its worktree instead of deleting it manually; still delete the local task branch.
+## Worktrees & Archiving
+- **Claude Desktop:** Start each linked session with `use_worktree: true` and `source_branch: development`. The app adds its own prefix and suffix to the branch name, so tell the session to rename its branch first: `git branch -m <type>/<task>`.
+- **Claude Code CLI:** Create worktrees manually from `development`; built-in worktree isolation starts from the default branch instead.
+- **Automatic Archiving:** The user authorizes archiving each linked session (`archive_session`) without asking again once its task is merged and verified. This replaces manual worktree removal.
+- **Exceptions:** Keep a session open while the user is conversing in it (for example, a design session) or has asked to keep it, until they say it is finished. Never archive a session with uncommitted work.

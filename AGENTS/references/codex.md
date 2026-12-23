@@ -11,7 +11,7 @@ Always use the latest available version following: **Astra > Sol > Terra > Luna*
   - *Effort:* `medium` by default; `high` for complex tasks (`xhigh`/`max` forbidden).
 - **Terra:** Default sub-agent for standard code implementation, features, bug fixes, and tests.
   - *Effort:* `high` by default; adjust to `low`, `medium`, `xhigh`, or `max` depending on task complexity.
-- **Luna:** Concrete minor edits, documentation, boilerplate, and executing Git merge/cleanup tasks triggered by the orchestrator.
+- **Luna:** Concrete minor edits, documentation, and boilerplate.
   - *Effort:* Unrestricted (`low`, `medium`, `high`, `xhigh`, or `max` as needed).
 
 ## Escalation on Failure
