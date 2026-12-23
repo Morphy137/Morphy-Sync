@@ -2,12 +2,12 @@
 
 Supplement to `AGENTS.md`. Apply strictly when running in Gemini CLI or Antigravity.
 
-## Model Hierarchy & Roles
-Always use the latest available version following: **Neon > Helium** (always prioritizing currently available models).
+## Models & Roles
+The **orchestrator** is whichever model the user selected for the session. It analyzes requests, plans, delegates to the sub-agents below, checks results, and reports completion briefly. Always use the latest available version of each model:
 
-- **Neon (Primary Orchestrator, Thinking & High-Complexity Specialist):** Default model for the main session. Analyzes requests, plans, delegates work to sub-sessions/sub-agents, verifies results, and reports completion briefly to the user. Also handles complex cases such as critical architecture, extreme edge cases, or heavy debugging. If Neon is unavailable, fall back to **Helium** for orchestration.
-- **Helium (Primary Implementation & Execution):** Default sub-agent for standard tasks: code implementation, bug fixes, tests, and documentation, including closing its own tasks.
+- **Helium:** Default sub-agent for all standard work: code implementation, bug fixes, tests, and documentation, including closing its own tasks.
   - *Effort:* `high` by default for code; the orchestrator adjusts it dynamically (e.g., `low` or `medium` for minor edits or docs).
+- **Neon:** Sub-agent for serious problems only: critical architecture, heavy debugging, extreme edge cases, or tasks Helium could not solve.
 
 ## Orchestration, Closure & `/swarm`
 - **Task Closure Flow:** The orchestrator delegates implementation to **Helium** -> **Helium** verifies, merges, pushes, and deletes its own branch -> the orchestrator confirms the outcome and cleanup -> closes the task and notifies the user briefly.
