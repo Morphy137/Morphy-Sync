@@ -12,6 +12,7 @@ The **orchestrator** is whichever model the user selected for the session. It an
 ## Orchestration, Closure & `/swarm`
 - **Task Closure Flow:** The orchestrator delegates implementation to **Helium** -> **Helium** verifies, merges, pushes, and deletes its own branch -> the orchestrator confirms the outcome and cleanup -> closes the task and notifies the user briefly.
 - **Parallelism & `/swarm`:** Use standard sub-sessions/sub-agents for everyday tasks to preserve weekly quotas. Reserve `/swarm` for large, complex, or critical tasks where parallel cross-verification justifies higher token usage (or when explicitly requested).
+- **`/swarm` Models:** Workers inherit the orchestrator's model by default, so set `model` to **Helium** for every worker. Use **Neon** only for a worker that handles a serious problem as defined above. Treat this rule as the user's explicit model choice.
 
 ## Escalation on Failure
 - If **Helium** fails verification, retry **once** with a clearer plan or adjusted reasoning level.
